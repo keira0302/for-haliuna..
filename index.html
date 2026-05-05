@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Only One ❤️</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fff0f3;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            margin: 0;
+            transition: background 1s;
+        }
+
+        #main-container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 450px;
+            z-index: 10;
+        }
+
+        h1 { color: #ff4d6d; }
+        
+        .btn-container { 
+            display: flex; 
+            justify-content: center; 
+            gap: 30px; 
+            margin-top: 30px;
+            min-height: 50px;
+        }
+
+        button { 
+            padding: 12px 35px; 
+            font-size: 18px; 
+            border: none; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            font-weight: bold;
+        }
+
+        #yesBtn { 
+            background-color: #ff4d6d; 
+            color: white; 
+            z-index: 11;
+        }
+
+        #noBtn { 
+            background-color: #ced4da; 
+            color: #495057; 
+            transition: 0.1s;
+            z-index: 100;
+        }
+
+        /* Бусад хэсгүүд */
+        #letter-section, #secret-section, #final-page { display: none; }
+        #letter-section { text-align: left; animation: fadeIn 1s; }
+        .next-btn { background: #ff4d6d; color: white; margin-top: 15px; width: 100%; font-weight: bold; }
+
+        input {
+            padding: 12px;
+            border: 2px solid #ffccd5;
+            border-radius: 8px;
+            outline: none;
+            width: 80%;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        #final-page { text-align: center; animation: zoomIn 1.5s ease-out; }
+        #final-page h1 { font-size: 3rem; color: white; text-shadow: 2px 2px 10px rgba(0,0,0,0.2); }
+
+        .floating-heart {
+            position: absolute;
+            color: #ff4d6d;
+            user-select: none;
+            pointer-events: none;
+            animation: moveUp 4s linear forwards;
+            z-index: 5;
+        }
+
+        @keyframes moveUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes zoomIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="main-container">
+        <div id="question-box">
+            <h1>bi chamaig mash ih erhemledegiig medeh uu? ❤️</h1>
+            <div class="btn-container">
+                <button id="yesBtn" onclick="showLetter()">Yes</button>
+                <button id="noBtn" onmouseover="moveButton()">No</button>
+            </div>
+        </div>
+
+        <div id="letter-section">
+            <h2 style="color: #ff4d6d; text-align: center;">sianu bobolzgonoo haha,</h2>
+            <p>chamaig anh tanij mdsenees hoish udaan hugatsaa ungursun baian. chini ter bur anzaardaggui jijig uildel,zan chanaruud chine ndad mash ih taalagddag.</p>
+            <p>hezee neg udur bid urgelj hamt baina gej boddog. Ugui baisan ch chi minii huvid hamgiin une tsentei ontsgoi hun baih bolno. gehdee hamt baichih baihoo</p>
+            <p style="text-align: right; font-weight: bold;">bi baina , [keirax]</p>
+            <button class="next-btn" onclick="showSecretInput()">Next ✨</button>
+        </div>
+
+        <div id="secret-section">
+            <h3 style="color: #ff4d6d;">ene code iig olooroi</h3>
+            <p>oldohgui bol asuugaarai<3:</p>
+            <input type="text" id="secretInput" placeholder="Enter code..." onkeydown="if(event.key==='Enter') checkCode()">
+            <button class="next-btn" style="background: #495057;" onclick="checkCode()">Enter</button>
+        </div>
+    </div>
+
+    <div id="final-page">
+        <h1>MUNDAG VE 🥰<br>I LOVE YOU. IT WILL ONLY EVER BE YOU!! ❤️</h1>
+    </div>
+
+    <script>
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            
+            // Товчлуурыг fixed болгож шилжүүлнэ (анх удаа хулгана хүрэхэд)
+            noBtn.style.position = 'fixed';
+
+            // Дэлгэцийн гол цэгүүд
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+
+            let newX, newY;
+            let isOverlapping = true;
+
+            // "Yes" товчлуур байгаа гол хэсгээс холдох хүртэл шинэ байрлал хайна
+            while (isOverlapping) {
+                newX = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40) + 20;
+                newY = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40) + 20;
+
+                // Хэрэв шинэ цэг гол хэсгээс (Yes товчноос) 200px-ээс хол байвал зөвшөөрнө
+                const distanceX = Math.abs(newX - centerX);
+                const distanceY = Math.abs(newY - centerY);
+
+                if (distanceX > 180 || distanceY > 180) {
+                    isOverlapping = false;
+                }
+            }
+
+            noBtn.style.left = newX + 'px';
+            noBtn.style.top = newY + 'px';
+        }
+
+        function showLetter() {
+            document.getElementById('question-box').style.display = 'none';
+            document.getElementById('noBtn').style.display = 'none';
+            document.getElementById('letter-section').style.display = 'block';
+        }
+
+        function showSecretInput() {
+            document.getElementById('letter-section').style.display = 'none';
+            document.getElementById('secret-section').style.display = 'block';
+        }
+
+        function checkCode() {
+            const code = document.getElementById('secretInput').value.toLowerCase();
+            if (code === 'haliunaa') {
+                document.getElementById('main-container').style.display = 'none';
+                document.getElementById('final-page').style.display = 'block';
+                document.body.style.backgroundColor = '#ff4d6d';
+                setInterval(createHeart, 150);
+            } else {
+                alert("Wrong code! Hint: It's your beautiful name.");
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            const hearts = ['❤️', '💖', 'Haliunaa<3', '💕', '💗'];
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 4000);
+        }
+    </script>
+</body>
+</html>
